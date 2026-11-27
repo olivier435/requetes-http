@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+        <title>Mes préférences</title>
+ 
+        <style>
+            body {
+                max-width: 760px;
+                margin: 40px auto;
+                padding: 0 20px;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+            }
+
+            body.clair {
+                background-color: #ffffff;
+                color: #202020;
+            }
+
+            body.sombre {
+                background-color: #202020;
+                color: #f5f5f5;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            form {
+                margin: 24px 0;
+            }
+
+            button,
+            select {
+                padding: 8px;
+                font: inherit;
+            }
+        </style>
+    </head>
+ 
+    <body class="{{ theme }}">
+        <h1>Mes préférences</h1>
+ 
+        <p>
+            Thème utilisé pour cette page :
+            <strong>{{ theme }}</strong>
+        </p>
+ 
+        {% if cookieTheme is null %}
+            <p>
+                Aucun cookie <code>cours_theme</code>
+                reçu dans cette requête.
+            </p>
+        {% else %}
+            <p>
+                Valeur reçue dans le cookie :
+                <code>{{ cookieTheme }}</code>
+            </p>
+        {% endif %}
+
+        <form
+            action="{{ path('app_preferences_theme') }}"
+            method="post"
+            enctype="application/x-www-form-urlencoded"
+        >
+            <p>
+                <label for="theme">Thème souhaité</label>
+                
+                <select
+                    id="theme"
+                    name="theme"
+                >
+                    <option
+                        value="clair"
+                        {% if theme == 'clair' %}
+                        selected
+                        {% endif %}
+                    > 
+                        Clair
+                    </option>
+
+                    <option
+                        value="sombre"
+                        {% if theme == 'sombre' %}
+                        selected
+                        {% endif %}
+                    > 
+                        Sombre
+                    </option>
+                </select>
+            </p>
+            <button type="submit">Mémoriser ce thème </button>
+        </form>
+
+        <form
+            action="{{ path('app_preferences_oubli') }}"
+            method="post"
+        >
+            <button type="submit">Oublier ma préférence </button>
+        </form>
+ 
+        <p><a href="/">Retour à l'accueil</a></p>
+    </body>
+</html>
