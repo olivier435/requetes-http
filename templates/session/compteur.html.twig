@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mon compteur en session</title>
+        <style>
+            body {
+                max-width: 760px;
+                margin: 40px auto;
+                padding: 0 20px;
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+            }
+
+            .compteur {
+                font-size: 2rem;
+                font-weight: bold;
+            }
+
+            form {
+                margin: 24px 0;
+            }
+
+            button {
+                padding: 8px 12px;
+                font: inherit;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Mon compteur en session</h1>
+        
+        <p> Valeur retrouvée par le serveur: </p>
+
+        <p class="compteur">{{ compteur }}</p>
+
+        <p>
+            Recharger cette page ne demande pas 
+            d'augmenter le compteur.
+        </p>
+
+        <form
+            action="{{ path('app_session_compteur_ajouter') }}"
+            method="post"
+        >
+            <button type="submit"> Ajouter 1 </button>
+        </form>
+       
+        <form
+            action="{{ path('app_session_compteur_reinitialiser') }}"
+            method="post"
+        >
+            <button type="submit"> Remettre le compteur à zero  </button>
+        </form>
+
+        <form
+            action="{{ path('app_session_recommencer') }}"
+            method="post"
+        >
+            <button type="submit"> Repartir une nouvelle session </button>
+        </form>
+        <form
+            action="{{ path('app_session_compteur_ajouter_cinq') }}"
+            method="post"
+        >
+            <button type="submit"> Remettre le compteur à zero  </button>
+        </form>
+        
+        <p>
+            <a href="{{ path('app_session_compteur') }}">
+                Consulter de nouveau le compteur
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ path('app_home') }} "> Retour à l'acceuil </a>
+
+    
+    </body>
+</html>

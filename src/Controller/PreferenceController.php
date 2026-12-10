@@ -42,7 +42,7 @@ final class PreferenceController extends AbstractController
     )]
     public function memoriserTheme(Request $request): Response
     {
-        //Le choix vient du corps du formulaire POST
+        // //Le choix vient du corps du formulaire POST
         $theme = $request->request->get('theme', '');
 
         // Refus d'une valeur qui ne fait pas partie des choix autorisé.
@@ -55,7 +55,7 @@ final class PreferenceController extends AbstractController
             );
         }
 
-        //Description du cookie que nous demandons au navigateur de conserver,
+        // //Description du cookie que nous demandons au navigateur de conserver,
         $cookie = Cookie::create('cours_theme')
             ->withValue($theme)
             ->withExpires(new \DateTimeImmutable('+30 days'))
